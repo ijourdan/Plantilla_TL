@@ -4,6 +4,9 @@
 # Editor
 .vscode/
 
+# Directories
+docs/
+
 # LaTeX build (manteniendo los PDFs compilados)
 latex/build/*
 !latex/build/*.pdf

@@ -1,61 +1,209 @@
+%----------------------------------------------------------------------------------------
+% Plantilla de Tesina de Licenciatura en Sistemas — UNGS (Formato Normas APA 7.ª edición)
+% Compilar con: pdflatex -> biber -> pdflatex -> pdflatex
+%----------------------------------------------------------------------------------------
+% Impresión de un lado de la hoja (estándar)
+\documentclass[10pt,notitlepage]{report}
+% Impresión doble faz (descomentar la siguiente línea y comentar la anterior si se imprime a doble cara)
+%\documentclass[10pt,twoside,notitlepage]{report}
 
 %----------------------------------------------------------------------------------------
-% Impresión de un lado de la hoja
-\documentclass[notitlepage]{report}
-\usepackage[paper=a4paper,top=2in, bottom=1in, left=1in, right=1in, headheight=15pt]{geometry}
-%----------------------------------------------------------------------------------------
-% Impresión para libros (de los dos lados de la hoja)
-%\documentclass[a4paper,twoside, notitlepage]{report}
+% CONFIGURACIÓN DE PÁGINA (APA 7.ª ed.: Tamaño Carta, márgenes de 2,54 cm / 1 pulgada)
+\usepackage[paper=letterpaper, margin=1in, headheight=15pt]{geometry}
+
 %----------------------------------------------------------------------------------------
 % PAQUETES NECESARIOS
-\usepackage[utf8]{inputenc} % set input encoding
+\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{csquotes}
+
+% Tipografía: Computer Modern 10 pt (predeterminada en LaTeX, válida en APA 7.ª ed.)
+% Si se prefiere Times New Roman 12 pt, cambiar a \documentclass[12pt,notitlepage]{report}
+% y descomentar las dos líneas siguientes:
+%\usepackage{newtxtext}
+%\usepackage{newtxmath}
+
+% Interlineado, alineación y sangría APA 7.ª ed.
+\usepackage{setspace}
+\doublespacing
+\usepackage{ragged2e}
+\usepackage{indentfirst}
+
+% Matemática y gráficos
 \usepackage{amsmath}
-\usepackage{amssymb} %para mathbb
+\usepackage{amssymb}
 \usepackage{bm}
 \usepackage{mathtools}
 \usepackage{xcolor}
 \usepackage{xfrac}
 \usepackage{esint}
 \usepackage{mathcomp}
-\usepackage[rightcaption]{sidecap}
-\usepackage{graphicx} 					% necesario para agregar gráficos.
-\usepackage[margin=2cm]{caption}  		% por defecto 2cm
-\usepackage[spanish]{babel}
-\usepackage{afterpage}
+\usepackage{graphicx}
+\usepackage{booktabs}
 \usepackage{tikz}
+\usepackage{afterpage}
+
+% Encabezados y títulos
 \usepackage{fancyhdr}
-\usepackage{acro} 
-\usepackage[lined,ruled,vlined,linesnumbered,spanish, onelanguage]{algorithm2e}
+\usepackage{titlesec}
+\usepackage{caption}
+
+% Acrónimos, algoritmos y código fuente
+\usepackage{acro}
+\usepackage[lined,ruled,vlined,linesnumbered,spanish,onelanguage]{algorithm2e}
 \usepackage{listings}
 
-% Anexos y readecuación de nombres.
-\usepackage[toc,page]{appendix}
-\addto\captionsspanish{%
-	\renewcommand\appendixname{Anexo}
-	\renewcommand\appendixpagename{Anexos}
-	\renewcommand\appendixtocname{Anexos}
-}
-\usepackage[hidelinks]{hyperref}
-%----------------------------------------------------------------------------------------
-% CONFIGURACIÓN INTERLÍNEA. 
-% Quitar el comentario a \usepackage{setspace} y 
-% seleccionar alguna de las opciones (quitar % a la elegida)
-% \usepackage{setspace}
+% Bibliografía en formato APA 7.ª edición (biblatex + biber)
+\usepackage[backend=biber,style=apa,sortcites=true,sorting=nyt]{biblatex}
+\addbibresource{Referencias/tesina.bib}
+\setlength{\bibhang}{0.5in} % Sangría francesa de 1,27 cm (0,5 in)
 
-% Opciones:
-%\doublespacing
-%\onehalfspacing
-%\singlespace
+% Apéndices y enlaces (xurl permite cortes limpios de URL/DOI largos)
+\usepackage[toc,page]{appendix}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
 %----------------------------------------------------------------------------------------
-% Estilo para encabezado de página
+% LOCALIZACIÓN EN ESPAÑOL (APA 7.ª ed.)
+\addto\captionsspanish{%
+	\renewcommand\tablename{Tabla}
+	\renewcommand\listtablename{Índice de Tablas}
+	\renewcommand\listfigurename{Índice de Figuras}
+	\renewcommand\contentsname{Índice General}
+	\renewcommand\appendixname{Apéndice}
+	\renewcommand\appendixpagename{Apéndices}
+	\renewcommand\appendixtocname{Apéndices}
+}
+
+%----------------------------------------------------------------------------------------
+% PÁRRAFOS APA 7.ª ED.: ALINEACIÓN A LA IZQUIERDA, SIN GUIONES, SANGRÍA DE 1,27 CM (0,5 IN)
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\RaggedRightParindent}{0.5in}
+\setlength{\RaggedRightRightskip}{0pt plus 1fil}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+%----------------------------------------------------------------------------------------
+% ENCABEZADOS Y NUMERACIÓN DE PÁGINAS (APA 7.ª ed.: esquina superior derecha, sin línea)
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\bfseries\leftmark} % Título
-\fancyhead[R]{\bfseries\thepage}  % Nro de página
-\renewcommand\headrulewidth{0pt}  % línea 
+% Para trabajos profesionales con título abreviado (running head <= 50 caracteres), descomentar:
+%\fancyhead[L]{\MakeUppercase{TÍTULO ABREVIADO DE LA TESINA}}
+\fancyhead[R]{\thepage}
+\renewcommand\headrulewidth{0pt}
+
+% Redefinir estilo 'plain' (usado automáticamente en inicios de capítulo) para mantener
+% el número de página en la esquina superior derecha
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	%\fancyhead[L]{\MakeUppercase{TÍTULO ABREVIADO DE LA TESINA}}
+	\fancyhead[R]{\thepage}
+	\renewcommand\headrulewidth{0pt}
+}
+
 %----------------------------------------------------------------------------------------
-% Algunos colores de diseño
+% JERARQUÍA DE TÍTULOS APA 7.ª ED. (5 NIVELES SIN NUMERACIÓN, MISMO TAMAÑO QUE EL CUERPO)
+\setcounter{secnumdepth}{-1} % Sin numeración en títulos y subtítulos
+\setcounter{tocdepth}{2}     % Incluir Niveles 1, 2 y 3 en el Índice General
+
+% Nivel 1 (\chapter): Centrado, Negrita, inicia en nueva página
+\titleformat{\chapter}[display]
+	{\centering\normalfont\normalsize\bfseries}
+	{}
+	{0pt}
+	{}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+
+% Nivel 2 (\section): Alineado a la izquierda, Negrita
+\titleformat{\section}
+	{\raggedright\normalfont\normalsize\bfseries}
+	{}
+	{0pt}
+	{}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+
+% Nivel 3 (\subsection): Alineado a la izquierda, Negrita, Cursiva
+\titleformat{\subsection}
+	{\raggedright\normalfont\normalsize\bfseries\itshape}
+	{}
+	{0pt}
+	{}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+
+% Nivel 4 (\subsubsection): Sangría 1,27 cm, Negrita, punto final, texto en la misma línea
+\titleformat{\subsubsection}[runin]
+	{\normalfont\normalsize\bfseries}
+	{}
+	{0pt}
+	{}[.]
+\titlespacing*{\subsubsection}{0.5in}{0pt}{0.5em}
+
+% Nivel 5 (\paragraph): Sangría 1,27 cm, Negrita, Cursiva, punto final, texto en la misma línea
+\titleformat{\paragraph}[runin]
+	{\normalfont\normalsize\bfseries\itshape}
+	{}
+	{0pt}
+	{}[.]
+\titlespacing*{\paragraph}{0.5in}{0pt}{0.5em}
+
+%----------------------------------------------------------------------------------------
+% FORMATO DE TABLAS Y FIGURAS (APA 7.ª ed.)
+% Numeración continua en el cuerpo principal (Tabla 1, Figura 1, ...)
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+\captionsetup{
+	labelsep=newline,
+	justification=raggedright,
+	singlelinecheck=false,
+	labelfont=bf,
+	textfont=it,
+	margin=0pt
+}
+
+% Comando auxiliar para notas de tablas y figuras según APA 7.ª ed.
+\newcommand{\apanote}[1]{%
+	\par\vspace{4pt}%
+	{\raggedright\noindent\textit{Nota.} #1\par}%
+}
+
+%----------------------------------------------------------------------------------------
+% ENTORNO PARA CITAS TEXTUALES EN BLOQUE (> 40 PALABRAS) SEGÚN APA 7.ª ED.
+% Sangría de 1,27 cm (0,5 in) desde el margen izquierdo, sin comillas, interlineado doble.
+% Párrafos adicionales dentro de la cita llevan 1,27 cm extra en la primera línea.
+\newenvironment{apaquote}{%
+	\list{}{%
+		\setlength{\leftmargin}{0.5in}%
+		\setlength{\rightmargin}{0pt}%
+		\setlength{\topsep}{0pt}%
+		\setlength{\partopsep}{0pt}%
+		\setlength{\parsep}{0pt}%
+		\setlength{\itemsep}{0pt}%
+		\setlength{\listparindent}{0.5in}%
+	}%
+	\item\relax
+}{%
+	\endlist
+}
+
+%----------------------------------------------------------------------------------------
+% LISTINGS (CÓDIGO FUENTE): fuente monoespaciada 10 pt, interlineado simple y soporte UTF-8 español
+\lstset{
+	basicstyle=\ttfamily\normalsize\singlespacing,
+	breaklines=true,
+	tabsize=4,
+	columns=flexible,
+	inputencoding=utf8,
+	extendedchars=true,
+	literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	         {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	         {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+%----------------------------------------------------------------------------------------
+% ALGUNOS COLORES DE DISEÑO
 \definecolor{hyperlink}{rgb}{0,0,0.933}
 \definecolor{ideicolor}{RGB}{139, 13, 51}
 
@@ -77,7 +225,7 @@
 \NewDocumentCommand{\titulo}{m}{\newcommand{\ttitle}{#1}}
 
 %============================================================
-% Algunos formatos nuevos para separar el formato del contexto
+% COMANDOS AUXILIARES DE FORMATO
 \newcommand{\keyword}[1]{\textbf{#1}}
 \newcommand{\tabhead}[1]{\textbf{#1}}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -90,220 +238,182 @@
 	\newpage}
 
 %================================================================
-% DATOS DE  PORTADA
+% DATOS INSTITUCIONALES Y PARTICULARES
 %----------------------------------------------------------------------------------------
-% Datos Institucionales.
 \universidad{\href{https://www.ungs.edu.ar}{Universidad Nacional de General Sarmiento}}
 \instituto{\href{https://www.ungs.edu.ar/idei/idei}{Instituto de Industria (IDEI)}}
-%----------------------------------------------------------------------------------------
-% Datos Particulares
-\titulo{\vspace{-4.5cm} Plantilla Modelo de Presentación de la Tesina de Licenciatura en Sistemas para  \LaTeX{}}
-% Grado Alcanzado
-\grado{Licenciad en Sistemas} % Cambiar según corresponda (a/o/os/as)
-%Autorres
-\autor{Nombre Autor }
-\autormail{nautor@campus.ungs.edu.ar}
-\coautor{Nombre Coautor }
-\coautormail{ncoautor@campus.ungs.edu.ar}
-% Gupo de Investigación o Laboratorio. (si fuera necesario declarar, quitar ~ y reemplazar por el nombre)
-\grupo{~} 
-%Directores, Supervisores.
-\supervisor{Nombre Supervisor}
-\cosupervisor{Nombre Cosupervisor}
 
-%===========================================================================
-%DECLARACIÓN DE ACRÓNIMOS Y GLOSARIO
-%----------------------------------------------------------------------------------------
-% Los Acrónimos y Glosario de terminos se declara en el encabezado (previo al cuerpo del documento)
-% Se emplea el paquete "acro" : https://github.com/cgnieder/acro/
-% Hay ciertas incompatibilidades entre diferentes compiladores de latex 
-% principalmente por el versionado.   .
-%----------------------------------------------------------------------------------------
-% tag 'abbrev': abreviaciones
-\DeclareAcronym{id}{
-	short = I+D ,
-	long  = Investigación y Desarrollo,
-	tag   = abbrev
-}
+% Datos particulares de la tesina (editar en Preliminares/datos_particulares.tex)
+\input{Preliminares/datos_particulares}
 
-% tag 'nomencl': glosario
-\DeclareAcronym{angelsperarea}{
-	short = \ensuremath{a} ,
-	long  = El número de ángeles por unidad de área ,
-	sort  = a ,
-	tag   = nomencl
-}
+% Declaración de acrónimos y glosario (editar en Preliminares/acronimos.tex)
+\input{Preliminares/acronimos}
 
 %=======================================================================================
 % DOCUMENTO DE TESIS
 \begin{document}
 
 % Numeración romana para las páginas preliminares
-\pagenumbering{roman} 
+\pagenumbering{roman}
 
 %----------------------------------------------------------------------------------------
-%  Título - PORTADA 
+% PORTADA INSTITUCIONAL UNGS / IDEI
 %----------------------------------------------------------------------------------------
 \begin{titlepage}
+	\singlespacing
 	\begin{tikzpicture}[remember picture, overlay]
 		\node[
 		anchor=center,
-		xshift=7.5cm,
-		yshift=4cm,
+		xshift=6.5cm,
+		yshift=2cm,
 		rectangle,
-		%fill=gray!20!white,
-		%fill opacity=0.8,
 		inner ysep=5pt,
 		inner xsep=3cm,
-		%text opacity=0.8,
-		%text width=\paperwidth+1cm, % Set text width in order to force left-alignment
-		]{\includegraphics[width=22cm]{Figuras/ungs.png}};
-	
+		]{\includegraphics[width=23cm]{Figuras/ungs.png}};
 	\end{tikzpicture}
 
 	\begin{center}
-		\vspace{-1.5cm}
+		\vspace{1.5cm}
 		{\scshape\LARGE \univn\par}
-		\vspace{1.5cm} % University name
-		\textsc{\Large Tesina de la Licenciatura de Sistemas}\\[1.5cm] % Tipo de tesis
+		\vspace{1.5cm}
+		\textsc{\Large Tesina de la Licenciatura en Sistemas}\\[1.5cm]
 		\hrule
 		\vspace{6.0cm}
-		{\huge \bfseries \ttitle\par} \vspace{1.4cm} % Título de la tesis
+		{\huge \bfseries \ttitle\par} \vspace{1.4cm}
 		\hrule
 		\vspace*{.06\textheight}
 		\begin{minipage}[t]{0.4\textwidth}
 			\begin{flushleft} \large
 				\emph{Autor/es:}\\
-				\href{mailto:\autorm}{\autorn} \\ % Autor /a 
-				% salto de línea necesario
-				\href{mailto:\coautorm}{\coautorn} %  Coautor/a  
+				\href{mailto:\autorm}{\autorn} \\
+				\href{mailto:\coautorm}{\coautorn}
 			\end{flushleft}
 		\end{minipage}
 		\begin{minipage}[t]{0.4\textwidth}
 			\begin{flushright} \large
 				\emph{Supervisor:} \\
-				\supname
-				
-				% salto de línea necesario
+				\supname \\
 				\cosupname
 			\end{flushright}
 		\end{minipage}\\[2cm]
 		\vfill
-		\large \textit{La tesina se presenta para cumplir con los requerimientos de grado de \\ \gradon}\\[0.3cm] % University requirement text
+		\large \textit{La tesina se presenta para cumplir con los requerimientos de grado de \\ \gradon}\\[0.3cm]
 		\textit{en el}\\[0.4cm]
-		{\color{ideicolor} \grupon \\ \LARGE \instn}\\[1cm] % Research group name and department name
+		{\color{ideicolor} \grupon \\ \LARGE \instn}\\[1cm]
 		\vfill
-		{\large \today}\\[4cm] % Date
-		%\includegraphics{Logo} % University/department logo - uncomment to place it
-		
+		{\large \today}\\[2cm]
 		\vfill
 	\end{center}
 \end{titlepage}
 
+% A partir de aquí se aplica alineación a la izquierda sin guiones (APA 7.ª ed.)
+\RaggedRight
 
 %----------------------------------------------------------------------------------------
-%	PÁGINA DE CITA, si el autor lo requiere
+% PÁGINA DE CITA (editar en Preliminares/cita.tex)
 %----------------------------------------------------------------------------------------
-\vspace*{0.1\textheight}
-
-{\itshape Son cosas chiquitas. No acaban con la pobreza, no nos sacan del subdesarrollo, no socializan los medios de producción y de cambio (\dots). Pero quizás desencadenen la alegría de hacer y la traduzcan en actos. Y al fin y al cabo, actuar sobre la realidad y cambiarla un poquito es la única manera de probar que la realidad es transformable.}\bigbreak
-
-\hfill Eduardo Galeano, 1990
-
-\afterpage{\blankpage}
+\input{Preliminares/cita}
 \clearpage
 
 %--------------------------------------------------------------------------------------
-%  RESUMEN
+% RESUMEN (APA 7.ª ed.: título centrado en negrita, un párrafo sin sangría + Palabras clave)
 %--------------------------------------------------------------------------------------
-\begin{abstract} 
-	\addcontentsline{toc}{section}{Resumen}
-	\input{Capitulos/resumen.tex}
-\end{abstract}
-
-\afterpage{\blankpage}
+\phantomsection
+\addcontentsline{toc}{chapter}{Resumen}
+{\centering\bfseries Resumen\par}
+\noindent\input{Preliminares/resumen}\par
+\textit{Palabras clave:} \keywordnames\par
 \clearpage
 
 %----------------------------------------------------------------------------------------
-%	AGRADECIMIENTOS	
+% AGRADECIMIENTOS (editar en Preliminares/agradecimientos.tex)
 %----------------------------------------------------------------------------------------
-\section*{Agradecimientos}
-\addcontentsline{toc}{section}{Agradecimientos}
-	Los reconocimientos y las personas a las que se quiere agradecer van aquí, no hay que olvidar de incluir al director o supervisor del proyecto\ldots
-\newpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Agradecimientos}
+{\centering\bfseries Agradecimientos\par}
+\input{Preliminares/agradecimientos}\par
+\clearpage
 
 %-------------------------------------------------------------------------------------
-%  INDICES
+% ÍNDICES
 %-------------------------------------------------------------------------------------
 % Lista de Abreviaciones
 \phantomsection
-\addcontentsline{toc}{section}{Lista de Abreviaciones}
-\printacronyms[include=abbrev,name={Lista de Abreviaciones}]
-\cleardoublepage
-% Lista de Nomenclaturas
-\phantomsection
-\addcontentsline{toc}{section}{Glosario}
-\printacronyms[include=nomencl,name={Glosario}]
-% Lista de Figuras
+\addcontentsline{toc}{chapter}{Lista de Abreviaciones}
+{\centering\bfseries Lista de Abreviaciones\par}
+\printacronyms[include=abbrev,heading=none]
 \clearpage
+
+% Glosario
 \phantomsection
-\addcontentsline{toc}{section}{Índice de Figuras}
+\addcontentsline{toc}{chapter}{Glosario}
+{\centering\bfseries Glosario\par}
+\printacronyms[include=nomencl,heading=none]
+\clearpage
+
+% Índice de Figuras
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Figuras}
 \listoffigures
-% Lista de cuadros
 \clearpage
+
+% Índice de Tablas
 \phantomsection
-\addcontentsline{toc}{section}{Índice de Cuadros}
+\addcontentsline{toc}{chapter}{Índice de Tablas}
 \listoftables
-% Índice
-\renewcommand\headrulewidth{1pt} % a partir de aquí se tienen una línea en el header
 \clearpage
+
+% Índice General
 \phantomsection
-\addcontentsline{toc}{section}{Índice General}
+\addcontentsline{toc}{chapter}{Índice General}
 \tableofcontents
-
 \clearpage
 
 %----------------------------------------------------------------------------------------
-%	DEDICATORIA	
+% DEDICATORIA (editar en Preliminares/dedicatoria.tex)
 %----------------------------------------------------------------------------------------
-\chapter*{}
-\addcontentsline{toc}{section}{Dedicatoria}
-\vspace*{0.2\textheight}
-
-\begin{center}{\Large\slshape Para / Dedicada a / Para mi ... }\end{center}
-
-\afterpage{\blankpage}
+\phantomsection
+\addcontentsline{toc}{chapter}{Dedicatoria}
+\input{Preliminares/dedicatoria}
 \clearpage
+
 %----------------------------------------------------------------------------------------
-% Numeración arábiga para el cuerpo de la tesis.
-\pagenumbering{arabic} 
-%-----------------------------------------------------------------------------------
-% Capítulos 
-%-----------------------------------------------------------------------------------
+% CUERPO DE LA TESIS (numeración arábiga)
+%----------------------------------------------------------------------------------------
+\pagenumbering{arabic}
+
 \include{Capitulos/cap1}
 \include{Capitulos/cap2}
 \include{Capitulos/cap3}
-%\include{Cap/cap4}
-%\include{Cap/cap5}
-
-\afterpage{\blankpage}
+\include{Capitulos/cap4}
+%\include{Capitulos/cap5}
 
 %-----------------------------------------------------------------------------------
-% Anexos 
+% REFERENCIAS (APA 7.ª ed.: antes de los apéndices, título centrado en negrita)
 %-----------------------------------------------------------------------------------
+\clearpage
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+%-----------------------------------------------------------------------------------
+% APÉNDICES (APA 7.ª ed.: después de las Referencias; Tablas/Figuras como Tabla A1, Figura A1)
+%-----------------------------------------------------------------------------------
+\clearpage
 \begin{appendices}
+% Habilitar numeración alfabética solo para los capítulos de apéndice (Apéndice A, B, ...)
+\setcounter{secnumdepth}{0}
+\titleformat{\chapter}[display]
+	{\centering\normalfont\normalsize\bfseries}
+	{\appendixname\ \thechapter}
+	{0pt}
+	{}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+\renewcommand{\thetable}{\thechapter\arabic{table}}
+\renewcommand{\thefigure}{\thechapter\arabic{figure}}
+
 \include{Apendices/ap1}
 %\include{Apendices/ap2}
 %\include{Apendices/ap3}
 \end{appendices}
-
-
-%-----------------------------------------------------------------------------------
-% Referencias
-%-----------------------------------------------------------------------------------
-\bibliographystyle{plain}
-\phantomsection
-\addcontentsline{toc}{chapter}{Bibliografía}
-\bibliography{Referencias/tesina} %tesina.bib
 
 \end{document}
