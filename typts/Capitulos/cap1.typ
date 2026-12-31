@@ -1,0 +1,11 @@
+#import "../plantilla.typ": ac, acs
+
+= Introducción <Capitulo_1>
+
+Typst es un sistema moderno de composición tipográfica orientado a la _separación entre presentación y contenido_, lo cual permite concentrar la atención en la redacción mediante archivos de texto plano con extensión `.typ` que se compilan de forma casi instantánea para obtener el documento final. Debido a su sintaxis concisa, su soporte nativo de bibliografía y su rigor tipográfico, constituye una alternativa ágil y robusta en el ámbito científico y académico para la elaboración de artículos, libros y monografías de grado o posgrado.
+
+El presente documento cumple una doble función: constituye la plantilla modelo en Typst para la presentación de la Tesina de Licenciatura en Sistemas de la Universidad Nacional de General Sarmiento y, al mismo tiempo, ofrece una guía metodológica y técnica para su empleo. Su objetivo general consiste en estandarizar la presentación formal de la tesina conforme a las Normas de la #ac("apa") (7.ª edición), reduciendo el esfuerzo operativo dedicado al diseño editorial y permitiendo al estudiante enfocarse en la calidad científica y argumentativa de su investigación.
+
+Para alcanzar dicho propósito, la plantilla persigue tres objetivos específicos: (a) desacoplar la configuración tipográfica del contenido redactado mediante una arquitectura modular que mantiene los archivos maestros `tesina.typ` y `plantilla.typ` prácticamente inmutables; (b) proporcionar pautas claras sobre la estructura, la coherencia argumentativa y las convenciones formales de una tesina de grado; y (c) ejemplificar el uso de los recursos esenciales de Typst bajo #acs("apa") 7.ª edición, incluyendo citas, referencias, tablas, figuras, fórmulas matemáticas, algoritmos y apéndices.
+
+En la sección #link(<Capitulo_2>)[_Confección del Documento de Tesis_] se desarrollan los lineamientos generales y las convenciones formales de la confección del documento de tesis. En #link(<Cap_Plantilla>)[_La Plantilla_] se detalla la arquitectura de directorios de la plantilla junto con ejemplos prácticos de uso y compilación en Typst. Finalmente, en #link(<Cap_Conclusiones>)[_Conclusiones_] se sintetiza el cumplimiento de los objetivos aquí planteados y se brindan recomendaciones finales para iniciar la escritura de la tesina.

@@ -1,13 +1,14 @@
 # Plantilla de Tesina de Licenciatura en Sistemas — UNGS (Normas APA 7.ª edición)
 
-El presente repositorio contiene una plantilla desarrollada en **LaTeX** destinada a la confección y presentación de la monografía correspondiente a la **Tesina de Licenciatura en Sistemas** del [Instituto de Industria (IDEI)](https://www.ungs.edu.ar/idei/idei) de la [Universidad Nacional de General Sarmiento (UNGS)](https://www.ungs.edu.ar), adaptada al estándar de las **Normas APA (7.ª edición)**.
+El presente repositorio contiene una plantilla disponible en **LaTeX** y en **Typst**, destinada a la confección y presentación de la monografía correspondiente a la **Tesina de Licenciatura en Sistemas** del [Instituto de Industria (IDEI)](https://www.ungs.edu.ar/idei/idei) de la [Universidad Nacional de General Sarmiento (UNGS)](https://www.ungs.edu.ar), adaptada al estándar de las **Normas APA (7.ª edición)**.
 
 El propósito de esta plantilla consiste en facilitar la redacción del documento de tesis mediante la estandarización del formato editorial, la jerarquía de títulos, la generación automática de índices y la gestión de citas y referencias bibliográficas bajo el sistema Autor-Fecha, preservando la portada institucional y la coherencia formal a lo largo de toda la obra.
 
 - **Repositorio:** [github.com/ijourdan/Plantilla_TL](https://github.com/ijourdan/Plantilla_TL)
-- **Documento compilado de referencia (PDF):** [latex/build/tesina.pdf](latex/build/tesina.pdf)
+- **Documento compilado de referencia en LaTeX (PDF):** [latex/build/tesina.pdf](latex/build/tesina.pdf)
+- **Documento compilado de referencia en Typst (PDF):** [typts/build/tesina.pdf](typts/build/tesina.pdf)
 
-> El archivo PDF incluido en el repositorio cumple simultáneamente la función de ejemplo de salida y de guía metodológica y técnica: el primer capítulo (*Introducción*) y el último (*Conclusiones*) ilustran la coherencia autosuficiente esperada entre el inicio y el cierre de una monografía; el segundo expone lineamientos generales sobre la estructura y las convenciones formales APA (7.ª edición); y el tercero presenta una introducción a LaTeX junto con ejemplos de composición de ecuaciones, tablas, figuras, algoritmos, listados de código y referencias bibliográficas.
+> El archivo PDF incluido en el repositorio cumple simultáneamente la función de ejemplo de salida y de guía metodológica y técnica: el primer capítulo (*Introducción*) y el último (*Conclusiones*) ilustran la coherencia autosuficiente esperada entre el inicio y el cierre de una monografía; el segundo expone lineamientos generales sobre la estructura y las convenciones formales APA (7.ª edición); y el tercero presenta una introducción a LaTeX o Typts, según el caso, junto con ejemplos de composición de ecuaciones, tablas, figuras, algoritmos, listados de código y referencias bibliográficas.
 
 ---
 
@@ -16,20 +17,31 @@ El propósito de esta plantilla consiste en facilitar la redacción del document
 ```text
 .
 ├── Readme.md
-└── latex/
-    ├── tesina.tex                 # Documento maestro APA 7 (prácticamente inmutable)
-    ├── Preliminares/
-    │   ├── datos_particulares.tex # Título, autores, correos, grado, supervisores, grupo y palabras clave
-    │   ├── acronimos.tex          # Declaración de abreviaciones y glosario (paquete acro)
-    │   ├── cita.tex               # Epígrafe o cita inicial
-    │   ├── resumen.tex            # Resumen (150–250 palabras, un párrafo sin sangría)
-    │   ├── agradecimientos.tex    # Agradecimientos
-    │   └── dedicatoria.tex        # Dedicatoria
-    ├── Capitulos/                 # Capítulos de ejemplo/guía (cap1–cap4)
-    ├── Apendices/                 # Apéndice de ejemplo (ap1.tex)
-    ├── Figuras/                   # Isologotipo institucional (ungs.png) y figuras ilustrativas
-    ├── Codigo/                    # Archivos de código fuente incluidos mediante listings (c.c)
-    ├── Referencias/               # Base de datos bibliográfica en formato BibLaTeX/BibTeX (tesina.bib)
+├── latex/                         # Versión en LaTeX (pdfLaTeX + Biber)
+│   ├── tesina.tex                 # Documento maestro APA 7 (prácticamente inmutable)
+│   ├── Preliminares/
+│   │   ├── datos_particulares.tex # Título, autores, correos, grado, supervisores, grupo y palabras clave
+│   │   ├── acronimos.tex          # Declaración de abreviaciones y glosario (paquete acro)
+│   │   ├── cita.tex               # Epígrafe o cita inicial
+│   │   ├── resumen.tex            # Resumen (150–250 palabras, un párrafo sin sangría)
+│   │   ├── agradecimientos.tex    # Agradecimientos
+│   │   └── dedicatoria.tex        # Dedicatoria
+│   ├── Capitulos/                 # Capítulos de ejemplo/guía (cap1–cap4)
+│   ├── Apendices/                 # Apéndice de ejemplo (ap1.tex)
+│   ├── Figuras/                   # Isologotipo institucional (ungs.png) y figuras ilustrativas
+│   ├── Codigo/                    # Archivos de código fuente incluidos mediante listings (c.c)
+│   ├── Referencias/               # Base de datos bibliográfica en formato BibLaTeX/BibTeX (tesina.bib)
+│   └── build/
+│       └── tesina.pdf             # Documento PDF compilado de referencia
+└── typts/                         # Versión equivalente en Typst (sin dependencias externas)
+    ├── tesina.typ                 # Documento maestro (prácticamente inmutable)
+    ├── plantilla.typ              # Motor tipográfico APA 7, portada UNGS y funciones auxiliares
+    ├── Preliminares/              # datos_particulares.typ, acronimos.typ, cita.typ, resumen.typ, agradecimientos.typ, dedicatoria.typ
+    ├── Capitulos/                 # Capítulos de ejemplo/guía (cap1.typ–cap4.typ)
+    ├── Apendices/                 # Apéndice de ejemplo (ap1.typ)
+    ├── Figuras/                   # Isologotipo institucional y figuras ilustrativas
+    ├── Codigo/                    # Archivos de código fuente (c.c)
+    ├── Referencias/               # Base de datos bibliográfica BibTeX (tesina.bib)
     └── build/
         └── tesina.pdf             # Documento PDF compilado de referencia
 ```
@@ -46,13 +58,23 @@ El propósito de esta plantilla consiste en facilitar la redacción del document
 
 ---
 
-## Compatibilidad y entorno de compilación
+## Compatibilidad y entornos de compilación
 
-La plantilla ha sido diseñada para operar con las distribuciones **[TeX Live](https://www.tug.org/texlive/)** y **[MiKTeX](https://miktex.org/)**.
+### Versión LaTeX (`latex/`)
+
+La plantilla en LaTeX ha sido diseñada para operar con las distribuciones **[TeX Live](https://www.tug.org/texlive/)** y **[MiKTeX](https://miktex.org/)**.
 
 - **Entorno de compilación verificado:** `pdfLaTeX` (`pdfTeX 3.141592653-2.6-1.40.29`, **TeX Live 2026**) y **Biber 2.21** (`biblatex-apa`).
 - **Edición fuera de línea:** se recomienda el uso de [TeXstudio](https://www.texstudio.org/) o Visual Studio Code (con la extensión *LaTeX Workshop*), configurando **Biber** como motor bibliográfico predeterminado.
 - **Edición en línea:** compatible con la plataforma [Overleaf](https://www.overleaf.com/), que detecta automáticamente `biblatex` y `biber`.
+
+### Versión Typst (`typts/`)
+
+La plantilla en Typst no requiere paquetes externos y utiliza el soporte nativo del compilador para bibliografía APA 7.ª edición sobre archivos `.bib`.
+
+- **Entorno de compilación verificado:** **[Typst](https://typst.app/) 0.15.1** con tipografía `New Computer Modern` (y opción comentada para `Times New Roman` 12 pt).
+- **Edición fuera de línea:** CLI de `typst` (`typst compile` / `typst watch`) o Visual Studio Code con la extensión *Tinymist Typst*.
+- **Edición en línea:** compatible con [Typst Web App](https://typst.app/).
 
 ### Consideraciones técnicas
 
@@ -74,14 +96,20 @@ La plantilla ha sido diseñada para operar con las distribuciones **[TeX Live](h
    - `cita.tex`, `resumen.tex`, `agradecimientos.tex` y `dedicatoria.tex`: textos de las secciones preliminares.
 3. Sustituir los capítulos de ejemplo contenidos en `latex/Capitulos/` por el contenido propio de la tesina, incorporando o habilitando capítulos y apéndices adicionales en `latex/tesina.tex` únicamente cuando la estructura lo requiera.
 4. Incorporar las figuras en `latex/Figuras/` y las entradas bibliográficas en `latex/Referencias/tesina.bib`.
-5. Compilar `latex/tesina.tex` ejecutando:
-   ```bash
-   cd latex
-   pdflatex -output-directory=build tesina.tex
-   biber --output-directory=build tesina
-   pdflatex -output-directory=build tesina.tex
-   pdflatex -output-directory=build tesina.tex
-   ```
+5. Compilar el documento según la versión seleccionada:
+   - **En LaTeX:**
+     ```bash
+     cd latex
+     pdflatex -output-directory=build tesina.tex
+     biber --output-directory=build tesina
+     pdflatex -output-directory=build tesina.tex
+     pdflatex -output-directory=build tesina.tex
+     ```
+   - **En Typst** (una única compilación resuelve índices, acrónimos y referencias APA 7):
+     ```bash
+     cd typts
+     typst compile tesina.typ build/tesina.pdf
+     ```
 
 ### Justificación de las pasadas sucesivas de compilación
 
