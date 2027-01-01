@@ -1,0 +1,378 @@
+%----------------------------------------------------------------------------------------
+% Plantilla de Tesina de Licenciatura en Sistemas — UNGS (Estándar IEEE)
+% Compilar con: pdflatex -> biber -> pdflatex -> pdflatex (o latexmk)
+%----------------------------------------------------------------------------------------
+% Impresión de un lado de la hoja (estándar)
+\documentclass[11pt,notitlepage]{report}
+% Impresión doble faz (descomentar la siguiente línea y comentar la anterior si se imprime a doble cara)
+%\documentclass[11pt,twoside,notitlepage]{report}
+
+%----------------------------------------------------------------------------------------
+% CONFIGURACIÓN DE PÁGINA (Tamaño Carta, 1 columna, márgenes de 2,54 cm / 1 pulgada)
+\usepackage[paper=letterpaper, margin=1in, headheight=15pt]{geometry}
+
+%----------------------------------------------------------------------------------------
+% PAQUETES NECESARIOS
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{csquotes}
+
+\usepackage{amssymb} % símbolos matemáticos adicionales
+
+% Tipografía estándar Latex (New Computer Modern) 
+% La tipografía Times New Roman (paquete newtxtext + newtxmath) cumple con el estándar IEEE, 
+% pero no es la tipografía estándar de LaTeX y puede generar problemas de compatibilidad con algunos paquetes.
+% Por otro lado, la tipografía New Computer Modern es más legible y elegante, es el estándar de LaTeX, por la tipografía de la plantilla.
+%\usepackage{newtxtext,newtxmath} % tipografía Times New Roman (estándar IEEE)
+
+
+% Interlineado 1,5 y sangría en primer párrafo tras títulos
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+
+% Matemática y gráficos
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{xfrac}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{afterpage}
+
+% Encabezados, títulos y leyendas
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+
+% Acrónimos, algoritmos y código fuente
+\usepackage{acro}
+\usepackage[lined,ruled,vlined,linesnumbered,spanish,onelanguage]{algorithm2e}
+\usepackage{listings}
+
+% Bibliografía en formato IEEE (biblatex + biber: citas numéricas [1] por orden de aparición)
+\usepackage[backend=biber,style=ieee,citestyle=numeric-comp]{biblatex}
+\addbibresource{Referencias/tesina.bib}
+
+% Apéndices y enlaces (xurl permite cortes limpios de URL/DOI largos)
+\usepackage[toc,page]{appendix}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+%----------------------------------------------------------------------------------------
+% LOCALIZACIÓN EN ESPAÑOL (ESTÁNDAR IEEE)
+\addto\captionsspanish{%
+	\renewcommand\tablename{TABLA}
+	\renewcommand\figurename{Fig.}
+	\renewcommand\listtablename{Índice de Tablas}
+	\renewcommand\listfigurename{Índice de Figuras}
+	\renewcommand\contentsname{Índice General}
+	\renewcommand\appendixname{Apéndice}
+	\renewcommand\appendixpagename{Apéndices}
+	\renewcommand\appendixtocname{Apéndices}
+}
+
+%----------------------------------------------------------------------------------------
+% ENCABEZADOS Y NUMERACIÓN DE PÁGINAS
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand\headrulewidth{0.4pt}
+
+% Estilo 'plain' (usado en inicios de capítulo): solo número de página arriba a la derecha
+\fancypagestyle{plain}{%
+	\fancyhf{}
+	\fancyhead[R]{\footnotesize\thepage}
+	\renewcommand\headrulewidth{0pt}
+}
+
+%----------------------------------------------------------------------------------------
+% JERARQUÍA DE TÍTULOS (NUMERACIÓN ARÁBIGA CLÁSICA DE INGENIERÍA: 1., 1.1., 1.1.1.)
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Capítulo (1. Título)
+\titleformat{\chapter}[hang]
+	{\normalfont\fontsize{14}{17}\selectfont\bfseries}
+	{\thechapter.\ }
+	{0pt}
+	{}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+
+% Sección (1.1. Título)
+\titleformat{\section}
+	{\normalfont\fontsize{12}{15}\selectfont\bfseries}
+	{\thesection.\ }
+	{0pt}
+	{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+% Subsección (1.1.1. Título)
+\titleformat{\subsection}
+	{\normalfont\fontsize{11}{14}\selectfont\bfseries}
+	{\thesubsection.\ }
+	{0pt}
+	{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Subsubsección (1.1.1.1. Título)
+\titleformat{\subsubsection}
+	{\normalfont\fontsize{11}{14}\selectfont\bfseries\itshape}
+	{\thesubsubsection.\ }
+	{0pt}
+	{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+
+%----------------------------------------------------------------------------------------
+% FORMATO DE TABLAS Y FIGURAS (ESTÁNDAR IEEE)
+% Numeración continua en el cuerpo principal (TABLA 1, Fig. 1.)
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+% Tablas IEEE: rótulo arriba centrado en versalitas/mayúsculas, título debajo centrado
+\captionsetup[table]{
+	position=top,
+	labelsep=newline,
+	justification=centering,
+	labelfont={bf,footnotesize},
+	textfont={sc,footnotesize},
+	skip=6pt
+}
+
+% Figuras IEEE: rótulo debajo de la imagen ("Fig. 1. Descripción...")
+\captionsetup[figure]{
+	position=bottom,
+	labelsep=period,
+	justification=justified,
+	singlelinecheck=true,
+	labelfont={bf,footnotesize},
+	textfont={footnotesize},
+	skip=8pt
+}
+
+%----------------------------------------------------------------------------------------
+% LISTINGS (CÓDIGO FUENTE): monoespaciado, interlineado simple y soporte UTF-8 español
+\lstset{
+	basicstyle=\ttfamily\small\singlespacing,
+	breaklines=true,
+	tabsize=4,
+	columns=flexible,
+	inputencoding=utf8,
+	extendedchars=true,
+	literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	         {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	         {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {¿}{{?`}}1 {¡}{{!`}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+%----------------------------------------------------------------------------------------
+% ALGUNOS COLORES DE DISEÑO
+\definecolor{hyperlink}{rgb}{0,0,0.933}
+\definecolor{ideicolor}{RGB}{139, 13, 51}
+
+%============================================================
+% DEFINICIÓN DE COMANDOS PARA CARGA DE DATOS
+\NewDocumentCommand{\universidad}{m}{\newcommand{\univn}{#1}}
+\NewDocumentCommand{\instituto}{m}{\newcommand{\instn}{#1}}
+\NewDocumentCommand{\autor}{m}{\newcommand{\autorn}{#1}}
+\NewDocumentCommand{\coautor}{m}{\newcommand{\coautorn}{#1}}
+\NewDocumentCommand{\autormail}{m}{\newcommand{\autorm}{#1}}
+\NewDocumentCommand{\coautormail}{m}{\newcommand{\coautorm}{#1}}
+\NewDocumentCommand{\supervisor}{m}{\newcommand{\supname}{#1}}
+\NewDocumentCommand{\cosupervisor}{m}{\newcommand{\cosupname}{#1}}
+\NewDocumentCommand{\examiner}{m}{\newcommand{\examname}{#1}}
+\NewDocumentCommand{\grado}{m}{\newcommand{\gradon}{#1}}
+\NewDocumentCommand{\grupo}{m}{\newcommand{\grupon}{#1}}
+\NewDocumentCommand{\subject}{m}{\newcommand{\subjectname}{#1}}
+\NewDocumentCommand{\keywords}{m}{\newcommand{\keywordnames}{#1}}
+\NewDocumentCommand{\titulo}{m}{\newcommand{\ttitle}{#1}}
+
+%============================================================
+% COMANDOS AUXILIARES DE FORMATO
+\newcommand{\keyword}[1]{\textbf{#1}}
+\newcommand{\tabhead}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{\bfseries#1}}
+\newcommand{\option}[1]{\texttt{\itshape#1}}
+
+%================================================================
+% DATOS INSTITUCIONALES Y PARTICULARES
+%----------------------------------------------------------------------------------------
+\universidad{\href{https://www.ungs.edu.ar}{Universidad Nacional de General Sarmiento}}
+\instituto{\href{https://www.ungs.edu.ar/idei/idei}{Instituto de Industria (IDEI)}}
+
+% Datos particulares de la tesina (editar en Preliminares/datos_particulares.tex)
+\input{Preliminares/datos_particulares}
+
+% Declaración de acrónimos y glosario (editar en Preliminares/acronimos.tex)
+\input{Preliminares/acronimos}
+
+%=======================================================================================
+% DOCUMENTO DE TESIS
+\begin{document}
+
+% Numeración romana para las páginas preliminares
+\pagenumbering{roman}
+
+%----------------------------------------------------------------------------------------
+% PORTADA INSTITUCIONAL UNGS / IDEI (mismas dimensiones en Tamaño Carta)
+%----------------------------------------------------------------------------------------
+\begin{titlepage}
+	\singlespacing
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[
+		anchor=center,
+		xshift=6.5cm,
+		yshift=1.5cm,
+		rectangle,
+		inner ysep=5pt,
+		inner xsep=3cm,
+		]{\includegraphics[width=23cm]{Figuras/ungs.png}};
+	\end{tikzpicture}
+
+	\begin{center}
+		\vspace{1.5cm}
+		{\scshape\LARGE \univn\par}
+		\vspace{1.5cm}
+		\textsc{\Large Tesina de la Licenciatura en Sistemas}\\[1.5cm]
+		\hrule
+		\vspace{6.0cm}
+		{\huge \bfseries \ttitle\par} \vspace{1.4cm}
+		\hrule
+		\vspace*{.06\textheight}
+		\begin{minipage}[t]{0.4\textwidth}
+			\begin{flushleft} \large
+				\emph{Autor/es:}\\
+				\href{mailto:\autorm}{\autorn} \\
+				\href{mailto:\coautorm}{\coautorn}
+			\end{flushleft}
+		\end{minipage}
+		\begin{minipage}[t]{0.4\textwidth}
+			\begin{flushright} \large
+				\emph{Supervisor:} \\
+				\supname \\
+				\cosupname
+			\end{flushright}
+		\end{minipage}\\[2cm]
+		\vfill
+		\large \textit{La tesina se presenta para cumplir con los requerimientos de grado de \\ \gradon}\\[0.3cm]
+		\textit{en el}\\[0.4cm]
+		{\color{ideicolor} \grupon \\ \LARGE \instn}\\[1cm]
+		\vfill
+		{\large \today}\\[2cm]
+		\vfill
+	\end{center}
+\end{titlepage}
+
+% Páginas preliminares con estilo limpio (sin línea de encabezado)
+\pagestyle{plain}
+
+%----------------------------------------------------------------------------------------
+% PÁGINA DE CITA (editar en Preliminares/cita.tex)
+%----------------------------------------------------------------------------------------
+\input{Preliminares/cita}
+\clearpage
+
+%--------------------------------------------------------------------------------------
+% RESUMEN (estilo IEEE: Resumen + Palabras clave / Index Terms)
+%--------------------------------------------------------------------------------------
+\phantomsection
+\addcontentsline{toc}{chapter}{Resumen}
+{\centering\fontsize{14}{17}\selectfont\bfseries Resumen\par\vspace{12pt}}
+\noindent\input{Preliminares/resumen}\par\vspace{8pt}
+\noindent\textbf{\textit{Palabras clave:}} \keywordnames\par
+\clearpage
+
+%----------------------------------------------------------------------------------------
+% AGRADECIMIENTOS (editar en Preliminares/agradecimientos.tex)
+%----------------------------------------------------------------------------------------
+\phantomsection
+\addcontentsline{toc}{chapter}{Agradecimientos}
+{\centering\fontsize{14}{17}\selectfont\bfseries Agradecimientos\par\vspace{12pt}}
+\input{Preliminares/agradecimientos}\par
+\clearpage
+
+%-------------------------------------------------------------------------------------
+% ÍNDICES
+%-------------------------------------------------------------------------------------
+% Lista de Abreviaciones
+\phantomsection
+\addcontentsline{toc}{chapter}{Lista de Abreviaciones}
+{\centering\fontsize{14}{17}\selectfont\bfseries Lista de Abreviaciones\par\vspace{12pt}}
+\printacronyms[include=abbrev,heading=none]
+\clearpage
+
+% Glosario
+\phantomsection
+\addcontentsline{toc}{chapter}{Glosario}
+{\centering\fontsize{14}{17}\selectfont\bfseries Glosario\par\vspace{12pt}}
+\printacronyms[include=nomencl,heading=none]
+\clearpage
+
+% Índice de Figuras
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Figuras}
+\listoffigures
+\clearpage
+
+% Índice de Tablas
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de Tablas}
+\listoftables
+\clearpage
+
+% Índice General
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice General}
+\tableofcontents
+\clearpage
+
+%----------------------------------------------------------------------------------------
+% DEDICATORIA (editar en Preliminares/dedicatoria.tex)
+%----------------------------------------------------------------------------------------
+\phantomsection
+\addcontentsline{toc}{chapter}{Dedicatoria}
+\input{Preliminares/dedicatoria}
+\clearpage
+
+%----------------------------------------------------------------------------------------
+% CUERPO DE LA TESIS (numeración arábiga, encabezado con capítulo y número de página)
+%----------------------------------------------------------------------------------------
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\include{Capitulos/cap1}
+\include{Capitulos/cap2}
+\include{Capitulos/cap3}
+\include{Capitulos/cap4}
+%\include{Capitulos/cap5}
+
+%-----------------------------------------------------------------------------------
+% APÉNDICES (en el estándar IEEE se ubican antes de las Referencias)
+%-----------------------------------------------------------------------------------
+\clearpage
+\begin{appendices}
+\titleformat{\chapter}[hang]
+	{\normalfont\fontsize{14}{17}\selectfont\bfseries}
+	{\appendixname\ \thechapter.\ }
+	{0pt}
+	{}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+
+\include{Apendices/ap1}
+%\include{Apendices/ap2}
+\end{appendices}
+
+%-----------------------------------------------------------------------------------
+% REFERENCIAS (IEEE: ordenadas por orden de aparición, formato [1], [2], ...)
+%-----------------------------------------------------------------------------------
+\clearpage
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}

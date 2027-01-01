@@ -1,0 +1,174 @@
+% !TEX root = ../tesina.tex
+\chapter{La Plantilla}
+\label{Cap_Plantilla}
+
+\section{Introducción a la Plantilla}
+
+Esta plantilla de tesis en \LaTeX{} ha sido diseñada para facilitar la escritura de documentos técnicos y de ingeniería bajo el estándar \acs{ieee}, reduciendo el esfuerzo dedicado al formato, la numeración de tablas y figuras, y la gestión bibliográfica.
+
+\LaTeX{} permite componer documentos extensos manteniendo consistencia tipográfica, generación automática de índices y una calidad sobresaliente en la composición de fórmulas matemáticas, cuadros, algoritmos y referencias cruzadas.
+
+\section{Aprendiendo \LaTeX{}}
+
+A diferencia de los procesadores de texto \textsc{wysiwyg} (\textit{What You See Is What You Get}), un documento de \LaTeX{} es un archivo de texto plano que describe la estructura lógica del contenido mediante comandos de marcado (por ejemplo, \verb|\emph{texto}| para cursiva o \verb|\textbf{texto}| para negrita).
+
+\subsection{Una (No Tan Corta) Introducción a \LaTeX{}}
+
+Para quienes se inician en \LaTeX{}, se recomienda la guía libre \textit{The Not So Short Introduction to \LaTeX{}} (\emph{lshort}), disponible en español en \url{http://mirrors.ctan.org/info/lshort/spanish/lshort-a4.pdf}.
+
+\subsection{Guía Corta de Matemáticas para \LaTeX{}}
+
+Para documentos técnicos o matemáticos resulta de utilidad \textit{A Short Math Guide for \LaTeX{}} de la American Mathematical Society, disponible en \url{https://ctan.dcc.uchile.cl/info/short-math-guide/}.
+
+Las expresiones matemáticas pueden escribirse en línea mediante \verb|$\int f(\alpha)\,d\alpha$|, obteniendo $\int f(\alpha)\,d\alpha$, o centradas en entornos desplegados como \code{gather} y \code{equation}:
+
+\begin{gather}
+	\text{si } \neg C(s,a,a') < \bar{R}\tau \Rightarrow
+	\begin{cases}
+		a \rightarrow \{a,a'\} & \text{en } s \\
+		\{a,a'\} \rightarrow a & \text{en otro caso}
+	\end{cases}
+\end{gather}
+
+\begin{equation}
+	\label{eq:gate}
+	G(t) = \frac{t}{\tau_{\text{ampa}}} e^{-\frac{t}{\tau_{\text{ampa}}}} H(t)
+\end{equation}
+
+La ecuación~\eqref{eq:gate} incorpora una etiqueta (\verb|\label{eq:gate}|) que permite referenciarla en el texto mediante \verb|\eqref{eq:gate}|.
+
+\subsection{Guía Corta sobre Tablas (Estándar IEEE)}
+
+En el estándar \acs{ieee}, las tablas llevan su rótulo y título \textbf{encima}, centrados (\textbf{TABLA 1} seguido del título en versalitas), con líneas horizontales limpias (\code{booktabs}) y sin bordes verticales. La Tabla~\ref{tab:tratamientos} ilustra este formato.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Efectos de los tratamientos X e Y en los cuatro grupos estudiados}
+	\label{tab:tratamientos}
+	\singlespacing
+	\begin{tabular}{l c c}
+		\toprule
+		\tabhead{Grupos} & \tabhead{Tratamiento X} & \tabhead{Tratamiento Y} \\
+		\midrule
+		1 & 0,20 & 0,80 \\
+		2 & 0,17 & 0,70 \\
+		3 & 0,24 & 0,75 \\
+		4 & 0,68 & 0,30 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El código fuente para generar la Tabla~\ref{tab:tratamientos} es el siguiente:
+
+\begin{lstlisting}
+\begin{table}[htbp]
+	\centering
+	\caption{Efectos de los tratamientos X e Y en los cuatro grupos estudiados}
+	\label{tab:tratamientos}
+	\singlespacing
+	\begin{tabular}{l c c}
+		\toprule
+		\tabhead{Grupos} & \tabhead{Tratamiento X} & \tabhead{Tratamiento Y} \\
+		\midrule
+		1 & 0,20 & 0,80 \\
+		2 & 0,17 & 0,70 \\
+		3 & 0,24 & 0,75 \\
+		4 & 0,68 & 0,30 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\end{lstlisting}
+
+\subsection{Guía Corta sobre Figuras (Estándar IEEE)}
+
+Las figuras deben almacenarse en la carpeta \file{Figuras} en formato \code{pdf}, \code{png} o \code{jpg}. A diferencia de APA, en el estándar \acs{ieee} la leyenda de cada figura se ubica \textbf{debajo} de la imagen con el formato abreviado \textbf{Fig. X.}, tal como se observa en las Figs.~\ref{fig:Scapigliata} y~\ref{fig:diag}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.4\textwidth]{Figuras/scapigliata}
+	\caption{La Scapigliata, pintura al óleo inconclusa de fines del Renacimiento, atribuida por diversos historiadores a Leonardo da Vinci.}
+	\label{fig:Scapigliata}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.55\textwidth]{Figuras/papyrus_sofocles}
+	\caption{Ichneutae, o Perseguidores sátiros. Fragmento del manuscrito de Sófocles conservado en el Museo Británico.}
+	\label{fig:diag}
+\end{figure}
+
+\subsection{Guía Corta sobre Algoritmos y Código Fuente}
+
+Para presentar código fuente desde un archivo externo se emplea el paquete \code{listings} con tipografía monoespaciada e interlineado simple. Por ejemplo, \verb|\lstinputlisting[numbers=left, language=c]{Codigo/c.c}| produce:
+
+\lstinputlisting[numbers=left, language=c]{Codigo/c.c}
+
+Cuando se requiere presentar pseudocódigo estructurado, el paquete \code{algorithm2e} ofrece una alternativa adecuada, como se ilustra en el Algoritmo~\ref{alg:ejemplo1}.
+
+\begin{algorithm}[H]
+	\singlespacing
+	\SetAlgoLined
+	\KwData{$G=(X,U)$ de forma tal que $G^{tc}$ es un orden.}
+	\KwResult{Escriba aquí el resultado.}
+	inicialización\;
+	\While{condición}{
+		instrucciones\;
+		\eIf{condición}{
+			instrucción1\;
+			instrucción2\;
+		}{
+			instrucción3\;
+		}
+	}
+	\caption{Cómo escribir un algoritmo}
+	\label{alg:ejemplo1}
+\end{algorithm}
+
+\section{Cómo Comenzar a Trabajar con la Plantilla}
+
+Para comenzar a redactar la tesina, se recomienda revisar la estructura de directorios y completar los metadatos en \file{Preliminares/}, siguiendo las indicaciones de la Sección~\ref{CargaArchivo} y las convenciones descritas en la Sección~\ref{Convenciones}.
+
+\subsection{Origen de la Plantilla}
+
+Esta plantilla en formato \acs{ieee} comparte la arquitectura modular de la plantilla oficial de Tesina de Licenciatura en Sistemas de la Universidad Nacional de General Sarmiento, cuyo antecedente histórico deriva de las plantillas de tesis en \LaTeX{} de Sunil Patel y Steve R. Gunn (Universidad de Southampton).
+
+\section{Contenido de la Plantilla}
+
+\subsection{Carpetas}
+
+\begin{itemize}
+	\item \keyword{Preliminares}: reúne todos los archivos que el estudiante personaliza antes del desarrollo de los capítulos (\file{datos\_particulares.tex}, \file{acronimos.tex}, \file{cita.tex}, \file{resumen.tex}, \file{agradecimientos.tex} y \file{dedicatoria.tex}), permitiendo mantener \file{tesina.tex} prácticamente inmutable.
+	\item \keyword{Capitulos}: contiene los archivos \file{.tex} individuales de cada capítulo del cuerpo principal (\file{cap1.tex} a \file{cap4.tex}).
+	\item \keyword{Apendices}: almacena cada apéndice en su propio archivo \file{.tex} (por ejemplo, \file{ap1.tex}).
+	\item \keyword{Figuras}: reúne el isologotipo institucional y las figuras del documento.
+	\item \keyword{Referencias}: contiene la base de datos bibliográfica \file{tesina.bib} en formato BibLaTeX/BibTeX.
+	\item \keyword{Codigo}: agrupa los archivos de código fuente referenciados mediante \code{listings}.
+\end{itemize}
+
+\subsection{Archivos Principales y Auxiliares}
+
+El archivo maestro \file{tesina.tex} concentra la configuración \acs{ieee} y ensambla los distintos módulos; por regla general, el estudiante solo necesitará modificarlo cuando incorpore capítulos o apéndices adicionales. El contenido propio reside en \file{Preliminares/}, \file{Capitulos/}, \file{Apendices/} y \file{Referencias/tesina.bib}. Durante la compilación mediante \code{pdflatex} y \code{biber}, el sistema genera archivos auxiliares (\file{.aux}, \file{.bcf}, \file{.bbl}, \file{.blg}, \file{.lof}, \file{.lot}, \file{.toc}, \file{.out}, \file{.log}) que pueden regenerarse automáticamente.
+
+\section{Carga de Datos en \file{Preliminares/}}
+\label{CargaArchivo}
+
+Para personalizar la plantilla sin alterar el archivo maestro \file{tesina.tex}, el estudiante debe completar los archivos ubicados en la carpeta \file{Preliminares/}:
+
+\begin{itemize}
+	\item \file{datos\_particulares.tex}: título de la tesina, grado académico, autores, correos electrónicos, grupo de investigación o laboratorio, directores o supervisores y palabras clave del resumen.
+	\item \file{acronimos.tex}: declaración de abreviaciones y términos del glosario mediante el paquete \code{acro}; por ejemplo, \acs{id} (\verb|\acs{id}|) corresponde a \acl{id} (\verb|\acl{id}|), y el símbolo \acs{angelsperarea} (\verb|\acs{angelsperarea}|) se incorpora automáticamente al Glosario.
+	\item \file{cita.tex}, \file{resumen.tex}, \file{agradecimientos.tex} y \file{dedicatoria.tex}: textos correspondientes a las páginas preliminares de la monografía.
+\end{itemize}
+
+\section{Compilación y Referencias}
+
+Para compilar la plantilla y actualizar correctamente las citas numéricas y la lista de referencias en formato \acs{ieee}, debe ejecutarse la secuencia:
+
+\begin{lstlisting}
+pdflatex tesina.tex
+biber tesina
+pdflatex tesina.tex
+pdflatex tesina.tex
+\end{lstlisting}
+
+La repetición de \code{pdflatex} en dos oportunidades posteriores a \code{biber} obedece al modo incremental en que \LaTeX{} resuelve citas, índices y paginación: en la primera pasada registra las claves en \file{.bcf}; \code{biber} genera \file{.bbl} con el estilo \acs{ieee}; en la segunda pasada \code{pdflatex} incorpora las citas y las referencias actualizando los archivos auxiliares; y en la tercera pasada estabiliza definitivamente los índices y referencias cruzadas. Con \code{latexmk} o Overleaf estas pasadas se ejecutan automáticamente.

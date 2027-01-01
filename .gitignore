@@ -10,6 +10,8 @@ docs/
 # LaTeX build (manteniendo los PDFs compilados)
 latex/build/*
 !latex/build/*.pdf
+ieee_latex/build/*
+!ieee_latex/build/*.pdf
 
 # LaTeX archivos auxiliares (en cualquier carpeta)
 *.aux
